@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}About — {{ site_settings.brand_name }}{% endblock %}
+{% block meta_description %}{{ site_settings.about_subtitle }}{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-accent">Our Story</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink">{{ site_settings.about_title }}</h1>
+      <p class="mt-3 text-base font-medium text-muted">{{ site_settings.about_subtitle }}</p>
+      <div class="mt-5 text-sm sm:text-base text-muted leading-relaxed whitespace-pre-line">
+        {{ site_settings.about_body }}
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-4">
+        <div class="rounded-xl border border-border bg-surface p-4">
+          <p class="text-2xl font-extrabold text-primary">{{ tour_count }}+</p>
+          <p class="text-xs text-muted mt-1">Curated Mountain Routes</p>
+        </div>
+        <div class="rounded-xl border border-border bg-surface p-4">
+          <p class="text-2xl font-extrabold text-primary">{{ destination_count }}</p>
+          <p class="text-xs text-muted mt-1">Himalayan Regions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-border bg-stone-200 aspect-[4/3]">
+      {% if site_settings.about_image %}
+        <img src="{{ site_settings.about_image.url }}" alt="{{ site_settings.about_title }}" class="h-full w-full object-cover">
+      {% elif site_settings.hero_image %}
+        <img src="{{ site_settings.hero_image.url }}" alt="{{ site_settings.about_title }}" class="h-full w-full object-cover">
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

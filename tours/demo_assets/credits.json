@@ -1,0 +1,68 @@
+[
+  {
+    "file": "hero.webp",
+    "author": "Daniel Leone",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/483728642387-6c3bdd6c93e5"
+  },
+  {
+    "file": "about.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/586022045497-31fcf76fa6cc"
+  },
+  {
+    "file": "dest-annapurna.webp",
+    "author": "Daniel Leone",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/485470733090-0aae1788d5af"
+  },
+  {
+    "file": "dest-everest.webp",
+    "author": "Kalen Emsley",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/464822759023-fed622ff2c3b"
+  },
+  {
+    "file": "dest-ladakh.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/579531403068-8d6fd2b3f45d"
+  },
+  {
+    "file": "dest-bhutan.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/773335085003-23cccd9c28fe"
+  },
+  {
+    "file": "tour-1.webp",
+    "author": "Rohit Tandon",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/454496522488-7a8e488e8606"
+  },
+  {
+    "file": "tour-2.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/788446056125-113fcde1c00c"
+  },
+  {
+    "file": "tour-3.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/788094710847-22366cf8edd8"
+  },
+  {
+    "file": "tour-4.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/787163427371-321e46e2a7a3"
+  },
+  {
+    "file": "tour-5.webp",
+    "author": "Unsplash Contributor",
+    "source": "Unsplash",
+    "link": "https://unsplash.com/photos/792341028193-d3d77111e7cc"
+  }
+]

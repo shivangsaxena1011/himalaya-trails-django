@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — {{ site_settings.brand_name }}{% endblock %}
+{% block meta_description %}The page you requested could not be found on {{ site_settings.brand_name }}.{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center">
+  <p class="text-sm font-bold uppercase tracking-widest text-accent">404</p>
+  <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold text-ink">Trail Not Found</h1>
+  <p class="mt-4 text-base text-muted">
+    The page you are looking for may have moved or no longer exists.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href="{% url 'tours:home' %}" class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark">
+      Back to Home
+    </a>
+    <a href="{% url 'tours:tour_list' %}" class="rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-bg">
+      Browse Tours
+    </a>
+  </div>
+</section>
+{% endblock %}

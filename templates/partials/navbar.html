@@ -1,0 +1,42 @@
+{% load static %}
+<header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href="{% url 'tours:home' %}" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-primary font-heading">
+        {% if site_settings.logo %}
+          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.brand_name }}" class="h-8 w-8 rounded object-cover">
+        {% else %}
+          <img src="{% static 'favicon.svg' %}" alt="" class="h-8 w-8 rounded">
+        {% endif %}
+        <span>{{ site_settings.brand_name }}</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Primary">
+        <a href="{% url 'tours:home' %}" class="hover:text-primary transition-colors">Home</a>
+        <a href="{% url 'tours:tour_list' %}" class="hover:text-primary transition-colors">Tours</a>
+        <a href="{% url 'tours:about' %}" class="hover:text-primary transition-colors">About</a>
+        <a href="{% url 'tours:contact' %}" class="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary-dark transition-colors">Contact Us</a>
+      </nav>
+
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation"
+        class="md:hidden inline-flex items-center justify-center rounded-lg border border-border p-2 text-ink hover:bg-bg"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" data-nav-menu class="hidden md:hidden border-t border-border py-3 space-y-2 text-sm font-medium" aria-label="Mobile">
+      <a href="{% url 'tours:home' %}" class="block rounded-md px-2 py-2 text-ink hover:bg-bg">Home</a>
+      <a href="{% url 'tours:tour_list' %}" class="block rounded-md px-2 py-2 text-ink hover:bg-bg">Tours</a>
+      <a href="{% url 'tours:about' %}" class="block rounded-md px-2 py-2 text-ink hover:bg-bg">About</a>
+      <a href="{% url 'tours:contact' %}" class="block rounded-md px-2 py-2 text-primary font-semibold hover:bg-bg">Contact Us</a>
+    </nav>
+  </div>
+</header>

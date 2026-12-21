@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Theme Configuration
+   Edit these CSS variables and font imports to rebrand the site's colours
+   and typography without touching any templates.
+   ========================================================================== */
+
+:root {
+  --brand-primary: #1b4332;
+  --brand-primary-dark: #112a1f;
+  --brand-accent: #9a4d0c;
+  --brand-bg: #faf8f5;
+  --brand-surface: #ffffff;
+  --brand-ink: #1c1917;
+  --brand-muted: #57534e;
+  --brand-border: #e7e5e4;
+
+  --brand-font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --brand-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--brand-font-body);
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--brand-font-heading);
+}

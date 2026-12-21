@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_settings.brand_name }} — {{ site_settings.tagline }}{% endblock %}
+{% block meta_description %}{{ site_settings.hero_subtitle }}{% endblock %}
+
+{% block content %}
+<section class="relative bg-primary-dark text-white overflow-hidden">
+  {% if site_settings.hero_image %}
+    <img
+      src="{{ site_settings.hero_image.url }}"
+      alt="{{ site_settings.hero_title }}"
+      class="absolute inset-0 h-full w-full object-cover opacity-40"
+      fetchpriority="high"
+      loading="eager"
+    >
+  {% endif %}
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        {{ site_settings.hero_title }}
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-stone-200 leading-relaxed">
+        {{ site_settings.hero_subtitle }}
+      </p>
+    </div>
+
+    <form
+      action="{% url 'tours:tour_list' %}"
+      method="get"
+      class="mt-8 bg-surface text-ink rounded-xl shadow-lg p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl"
+    >
+      <div>
+        <label for="hero-destination" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">
+          Destination
+        </label>
+        <select
+          id="hero-destination"
+          name="destination"
+          class="w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="">All destinations</option>
+          {% for dest in destinations %}
+            <option value="{{ dest.slug }}">{{ dest.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label for="hero-month" class="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">
+          Travel Month
+        </label>
+        <select
+          id="hero-month"
+          name="month"
+          class="w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="">Any month</option>
+          {% for month in months %}
+            <option value="{{ month }}">{{ month }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="flex items-end">
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          Find Tours
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink">Popular Tours</h2>
+      <p class="mt-1 text-sm text-muted">Small-group departures with clear day-by-day itineraries.</p>
+    </div>
+    <a href="{% url 'tours:tour_list' %}" class="text-sm font-semibold text-primary hover:underline">
+      View all tours &rarr;
+    </a>
+  </div>
+
+  <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for tour in popular_tours %}
+      <article class="rounded-xl border border-border bg-surface overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+        <a href="{{ tour.get_absolute_url }}" class="block aspect-[16/10] bg-stone-200 overflow-hidden">
+          {% if tour.cover %}
+            <img
+              src="{{ tour.cover.url }}"
+              alt="{{ tour.title }}"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            >
+          {% endif %}
+        </a>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-xs font-medium text-muted">
+            <span class="rounded-full bg-bg px-2.5 py-1 border border-border text-ink">{{ tour.destination.name }}</span>
+            <span>{{ tour.days }} days</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold text-ink">
+            <a href="{{ tour.get_absolute_url }}" class="hover:text-primary transition-colors">{{ tour.title }}</a>
+          </h3>
+          <p class="mt-2 text-sm text-muted line-clamp-2 flex-1">{{ tour.summary }}</p>
+          <div class="mt-4 pt-4 border-t border-border flex items-center justify-between">
+            <span class="text-base font-bold text-primary">${{ tour.price }} <span class="text-xs font-normal text-muted">/ person</span></span>
+            <a href="{{ tour.get_absolute_url }}" class="text-sm font-semibold text-accent hover:underline">
+              View itinerary
+            </a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% if destinations %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+  <h2 class="text-2xl sm:text-3xl font-bold text-ink">Regions We Explore</h2>
+  <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for dest in destinations %}
+      <a
+        href="{% url 'tours:tour_list' %}?destination={{ dest.slug }}"
+        class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-primary-dark block"
+      >
+        {% if dest.image %}
+          <img
+            src="{{ dest.image.url }}"
+            alt="{{ dest.name }}"
+            class="h-full w-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          >
+        {% endif %}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
+          <p class="text-xs uppercase tracking-wider text-stone-200">{{ dest.country }}</p>
+          <p class="text-lg font-bold font-heading">{{ dest.name }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+  <div class="rounded-2xl bg-surface border border-border p-6 sm:p-10">
+    <h2 class="text-2xl sm:text-3xl font-bold text-ink">Why Travel With {{ site_settings.brand_name }}</h2>
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% for item in why_items %}
+        <div class="rounded-xl bg-bg p-5 border border-border">
+          <h3 class="text-base font-bold text-primary">{{ item.title }}</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">{{ item.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
+  <h2 class="text-2xl sm:text-3xl font-bold text-ink">Traveller Reviews</h2>
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for review in reviews %}
+      <blockquote class="rounded-xl border border-border bg-surface p-6 flex flex-col justify-between">
+        <p class="text-sm text-ink leading-relaxed">"{{ review.quote }}"</p>
+        <footer class="mt-4 pt-3 border-t border-border">
+          <p class="text-sm font-semibold text-ink">{{ review.author }}</p>
+          <p class="text-xs text-muted">{{ review.trip }}</p>
+        </footer>
+      </blockquote>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
